@@ -1,71 +1,36 @@
-"""Вычисления, броски кубика и дата."""
-
-import math
-import random
-from datetime import datetime
-
-
 for i in range(3):
     print("Добро пожаловать!")
 
-number_in_group = 3
-x = number_in_group
-double_x = x * 2
-print("x =", x)
-print("Удвоенное x =", double_x)
+x = 3
+print("Номер в списке:", x)
+print("Удвоенный номер:", x * 2)
 
-while True:
-    print("1 — факториал, 2 — максимум, 3 — кубик, 4 — дата и время,")
-    print("5 — сумма двух, 6 — сумма ряда, 7 — корень, π и степень, 0 — выход")
-    try:
-        choice = input().strip()
-        if choice == "0":
-            break
+a = float(input("Первое число: "))
+b = float(input("Второе число: "))
+c = float(input("Третье число: "))
+print("Сумма первых двух:", a + b)
+print("Максимум трёх:", max(a, b, c))
 
-        if choice in ("1", "3", "6"):
-            n = int(input("Введите неотрицательное целое число: "))
-            if n < 0:
-                print("Нужно неотрицательное целое число.")
-                continue
+n = int(input("Целое число n: "))
+if n >= 0:
+    factorial = 1
+    total = 0
+    for i in range(1, n + 1):
+        factorial *= i
+        total += i
+    print("Факториал:", factorial)
+    print("Сумма от 1 до n:", total)
+else:
+    print("Число n должно быть неотрицательным.")
 
-            if choice == "1":
-                result = 1
-                for i in range(1, n + 1):
-                    result *= i
-                print("Факториал:", result)
-            elif choice == "3":
-                print("Броски:", end="")
-                for i in range(n):
-                    print("", random.randint(1, 6), end="")
-                print()
-            else:
-                total = 0
-                for i in range(1, n + 1):
-                    total += i
-                print("Сумма ряда:", total)
-
-        elif choice == "4":
-            print("Сейчас:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
-
-        elif choice in ("2", "5", "7"):
-            parts = input("Введите числа через пробел: ").split()
-            values = list(map(float, parts))
-            if not all(map(math.isfinite, values)):
-                raise ValueError("Введите конечные числа.")
-
-            if choice == "2":
-                a, b, c = values
-                print("Максимум:", max(a, b, c))
-            else:
-                a, b = values
-                if choice == "5":
-                    print("Сумма:", a + b)
-                else:
-                    print("√x =", math.sqrt(a), "π =", math.pi,
-                          "x^y =", math.pow(a, b))
-        else:
-            print("Неизвестная команда")
-    except (ValueError, OverflowError):
-        print("Ошибка: проверьте формат, количество и диапазон чисел.")
-    except EOFError:
-        break
+x = float(input("Основание степени: "))
+y = float(input("Показатель степени: "))
+if x >= 0:
+    print("Квадратный корень:", x ** 0.5)
+else:
+    print("Действительного квадратного корня нет.")
+if x == 0 and y < 0:
+    print("Ноль нельзя возвести в отрицательную степень.")
+else:
+    print("Степень:", x ** y)
+print("Число Пи примерно равно", 3.14159)

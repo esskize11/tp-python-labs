@@ -1,76 +1,59 @@
-"""Арифметика, циклы и уравнения."""
+# Арифметика и циклы
+a = float(input("Первое число: "))
+b = float(input("Второе число: "))
+print("Сумма:", a + b)
+print("Произведение:", a * b)
+print("Максимум:", max(a, b))
 
-from math import isfinite, sqrt
+number = int(input("Целое число: "))
+if number % 2 == 0:
+    print("Чётное")
+else:
+    print("Нечётное")
 
+n = int(input("Число n: "))
+for i in range(1, n + 1):
+    print(i)
 
-while True:
-    print("1 — линейное, 2 — квадратное, 3 — арифметика, 0 — выход")
-    try:
-        choice = input().strip()
-        if choice == "0":
-            break
+total = 0
+i = 1
+while i <= n:
+    total += i
+    i += 1
+print("Сумма ряда:", total)
 
-        if choice == "3":
-            a, b = map(float, input("Введите два числа: ").split())
-            if not isfinite(a) or not isfinite(b):
-                raise ValueError
-            print(f"Сумма: {a + b:g}, произведение: {a * b:g}, "
-                  f"максимум: {max(a, b):g}")
+# Линейное уравнение
+print("Уравнение ax + b = 0")
+a = float(input("a: "))
+b = float(input("b: "))
+if a != 0:
+    print("x =", -b / a)
+elif b == 0:
+    print("Любое действительное x")
+else:
+    print("Решений нет")
 
-            number = int(input("Целое число: "))
-            if number % 2 == 0:
-                print("Чётное")
-            else:
-                print("Нечётное")
+# Квадратное уравнение
+print("Уравнение ax² + bx + c = 0")
+a = float(input("a: "))
+b = float(input("b: "))
+c = float(input("c: "))
 
-            n = int(input("Верхняя граница n: "))
-            if n < 0:
-                raise ValueError
-            for i in range(1, n + 1):
-                print(i, end=" ")
-            print()
-
-            total = 0
-            i = 1
-            while i <= n:
-                total += i
-                i += 1
-            print("Сумма ряда:", total)
-
-        elif choice in ("1", "2"):
-            # В обоих случаях решаем уравнение a*x² + b*x + c = 0.
-            if choice == "1":
-                b, c = map(float, input("Коэффициенты a и b: ").split())
-                a = 0
-            else:
-                a, b, c = map(float, input("Коэффициенты a, b, c: ").split())
-            if not all(map(isfinite, (a, b, c))):
-                raise ValueError
-
-            if a == 0:
-                if b != 0:
-                    print(f"x = {-c / b + 0:g}")
-                elif c == 0:
-                    print("Любое действительное x")
-                else:
-                    print("Решений нет")
-            else:
-                d = b * b - 4 * a * c
-                if not isfinite(d):
-                    raise ValueError
-                print(f"D = {d:g}")
-                if d < 0:
-                    print("Действительных корней нет")
-                elif d == 0:
-                    print(f"x = {-b / (2 * a) + 0:g}")
-                else:
-                    x1 = (-b - sqrt(d)) / (2 * a)
-                    x2 = (-b + sqrt(d)) / (2 * a)
-                    print(f"x1 = {min(x1, x2) + 0:g}")
-                    print(f"x2 = {max(x1, x2) + 0:g}")
-        else:
-            print("Неизвестная команда")
-    except ValueError:
-        print("Проверьте количество, формат и диапазон чисел.")
-    except EOFError:
-        break
+if a == 0:
+    if b != 0:
+        print("x =", -c / b)
+    elif c == 0:
+        print("Любое действительное x")
+    else:
+        print("Решений нет")
+else:
+    d = b * b - 4 * a * c
+    print("D =", d)
+    if d > 0:
+        root = d ** 0.5
+        print("x1 =", (-b - root) / (2 * a))
+        print("x2 =", (-b + root) / (2 * a))
+    elif d == 0:
+        print("x =", -b / (2 * a))
+    else:
+        print("Действительных корней нет")
