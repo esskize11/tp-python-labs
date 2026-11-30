@@ -1,0 +1,32 @@
+{
+  "org.com": [
+    {
+      "имя": "Яна",
+      "email": "yana@org.com"
+    },
+    {
+      "имя": "Ирина",
+      "email": "ira@org.com"
+    },
+    {
+      "имя": "Лев",
+      "email": "lev@org.com"
+    }
+  ],
+  "example.org": [
+    {
+      "имя": "Анна",
+      "email": "anna@example.org"
+    },
+    {
+      "имя": "Дан",
+      "email": "dan@example.org"
+    }
+  ],
+  "test.org": [
+    {
+      "имя": "Ольга",
+      "email": "olga@test.org"
+    }
+  ]
+}
