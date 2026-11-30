@@ -1,44 +1,40 @@
-"""Практическая работа 1. Вычисление средних значений."""
+"""Среднее арифметическое двух чисел и ряда."""
 
 from math import isfinite
 
 
-def read_numbers(prompt: str, count: int) -> list[float]:
+print("Serghei Tolmaciov, TI-265")
+
+try:
     while True:
-        parts = input(prompt).split()
-        if len(parts) != count:
-            print(f"Введите ровно {count} чисел через пробел.")
-            continue
         try:
-            values = []
-            for part in parts:
-                value = float(part)
-                if not isfinite(value):
-                    raise ValueError
-                values.append(value)
-            return values
+            a, b = map(float, input("Два числа: ").split())
+            if isfinite(a) and isfinite(b):
+                break
         except ValueError:
-            print(f"Введите ровно {count} чисел через пробел.")
+            pass
+        print("Введите ровно 2 числа через пробел.")
 
+    print(f"Среднее двух: {a / 2 + b / 2:.12g}")
 
-def main() -> None:
-    print("Serghei Tolmaciov, TI-265")
-    first, second = read_numbers("Два числа: ", 2)
-    print(f"Среднее двух: {(first + second) / 2:.12g}")
     while True:
         try:
-            count = int(input("Количество чисел: "))
-            if count > 0:
+            n = int(input("Количество чисел: "))
+            if n > 0:
                 break
         except ValueError:
             pass
         print("Количество должно быть положительным целым.")
-    values = read_numbers("Числа ряда: ", count)
-    print(f"Среднее ряда: {sum(values) / count:.12g}")
 
+    while True:
+        try:
+            numbers = list(map(float, input("Числа ряда: ").split()))
+            if len(numbers) == n and all(map(isfinite, numbers)):
+                break
+        except ValueError:
+            pass
+        print(f"Введите ровно {n} чисел через пробел.")
 
-if __name__ == "__main__":
-    try:
-        main()
-    except EOFError:
-        raise SystemExit("Ввод завершён до получения всех данных.")
+    print(f"Среднее ряда: {sum(numbers) / n:.12g}")
+except EOFError:
+    raise SystemExit("Ввод завершён до получения всех данных.")
